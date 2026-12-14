@@ -1,0 +1,108 @@
+# -------------------------------------------------------------
+# FENÊTRE
+# -------------------------------------------------------------
+
+[window]
+# Légère transparence : le pavage i3 reste lisible derrière
+opacity = 0.95
+# Marges intérieures pour ne pas coller le texte aux bords
+padding = { x = 0, y = 0 }
+# Ouvre en mode simple (pas de décorations inutiles)
+decorations = "None"
+# Garde le terminal visible même après la fin d'une commande
+# (utile pour lire une sortie après exit)
+# startup_mode = "Fullscreen"   # décommentez pour démarrer plein écran
+
+# -------------------------------------------------------------
+# POLICE
+# -------------------------------------------------------------
+
+[font]
+# Taille globale ; la police se déclare dans [font.normal] ci-dessous
+size = 10 
+
+# Police principale (obligatoirement sous [font.normal], pas [font])
+[font.normal]
+family = "JetBrainsMono Nerd Font"
+style = "Regular"
+
+# Variantes gras et italique
+[font.bold]
+family = "JetBrainsMono Nerd Font"
+style = "Bold"
+
+[font.italic]
+family = "JetBrainsMono Nerd Font"
+style = "Italic"
+
+# -------------------------------------------------------------
+# URLS ET SOURIS
+# -------------------------------------------------------------
+
+# NB : ouvrir un lien se fait au CLAVIER avec les "hints" :
+# Ctrl+Shift+U surligne toutes les URL, tapez la lettre du lien voulu.
+# (l'action "OpenUrlAtMouse" n'existe pas dans Alacritty moderne)
+
+# -------------------------------------------------------------
+# RACCOURCIS CLAVIER INTERNES
+# -------------------------------------------------------------
+
+# Copier/coller : le vrai flux clavier
+#   Ctrl+Shift+C : copier la sélection
+#   Ctrl+Shift+V : coller
+# (la sélection se fait à la souris OU au clavier depuis nvim/vifm)
+
+[keyboard]
+bindings = [
+  # Copier la sélection vers le presse-papiers
+  { key = "C", mods = "Control|Shift", action = "Copy" },
+  # Coller depuis le presse-papiers
+  { key = "V", mods = "Control|Shift", action = "Paste" },
+  # Nettoyer l'écran (comme la commande clear)
+  { key = "L", mods = "Control|Shift", action = "ClearHistory" },
+  # Shift+Entrée : nouvelle ligne dans Claude Code (envoie ESC + CR)
+  { key = "Return", mods = "Shift", chars = "\u001B\r" },
+]
+
+[general]
+# =============================================================
+# alacritty.toml — configuration du terminal Alacritty
+# À copier dans ~/.config/alacritty/alacritty.toml
+# (format TOML depuis Alacritty 0.13 ; les anciennes versions
+#  utilisaient alacritty.yml)
+# =============================================================
+
+# -------------------------------------------------------------
+# THÈME — Tokyo Night officiel (alacritty-theme)
+# Installation du dépôt de thèmes :
+#   git clone https://github.com/alacritty/alacritty-theme \
+#       ~/.config/alacritty/themes
+# Variantes disponibles : tokyonight_night / tokyonight_day
+# Pour changer : éditez la ligne ci-dessous.
+# -------------------------------------------------------------
+import = [ "~/.config/alacritty/themes/themes/tokyonight_night.toml" ]
+
+# -------------------------------------------------------------
+# SHELL
+# -------------------------------------------------------------
+
+# Alacritty lance votre shell par défaut ($SHELL).
+# Pour forcer bash ou fish :
+# [shell]
+# program = "/bin/bash"
+# args = ["-l"]
+
+# -------------------------------------------------------------
+# ASTUCES POUR LE FLUX 100 % CLAVIER
+# -------------------------------------------------------------
+# - Aucun raccourci ne pompe les touches utiles : Ctrl+C, Ctrl+S,
+#   Ctrl+V (dans nvim) passent tels quels vers l'application.
+# - Le défilement se fait avec les touches du shell (less, etc.)
+#   ou via nvim dans vifm.
+# - Pour augmenter/diminuer la police à la volée :
+#   bindings = [
+#     { key = "Plus", mods = "Control", action = "IncreaseFontSize" },
+#     { key = "Minus", mods = "Control", action = "DecreaseFontSize" },
+#   ]
+# - La transparence (opacity) est optionnelle ; sous X11 elle
+#   nécessite un compositeur (picom) : exec picom dans la config i3.
