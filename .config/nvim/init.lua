@@ -620,16 +620,28 @@ do
 			--
 			-- NB : zM replie aussi le titre # du chapitre (tout tient sur une ligne) ;
 			-- enchaîner zr pour voir les sections ##, puis zr pour les ###.
+			--
+			-- Seul panache est concerné (comme le bloc texlab ci-dessus).
 			if client and client.name == "panache" then
+				-- Les options de repliement sont propres à une *fenêtre* : on cherche
+				-- celle qui affiche le fichier (à défaut, la fenêtre courante).
 				local win = vim.fn.bufwinid(event.buf)
 				if win == -1 then
 					win = vim.api.nvim_get_current_win()
 				end
+				-- vim.wo[win][0] : options de cette fenêtre, pour ce fichier seulement
+				-- (un autre fichier ouvert ensuite dans la fenêtre n'en hérite pas).
 				local wo = vim.wo[win][0]
+				-- Repliement calculé par une expression : vim.lsp.foldexpr() demande
+				-- au serveur les zones repliables (textDocument/foldingRange) ;
+				-- panache répond avec les sections et les blocs :::.
 				wo.foldmethod = "expr"
 				wo.foldexpr = "v:lua.vim.lsp.foldexpr()"
+				-- Texte affiché sur un pli fermé : la première ligne de la zone.
 				wo.foldtext = "v:lua.vim.lsp.foldtext()"
-				wo.foldlevel = 1 -- à l'ouverture : titre # visible, sections ## repliées (plan du chapitre)
+				-- Seuls les plis de niveau 1 (le titre #) restent ouverts :
+				-- à l'ouverture, on voit le plan du chapitre (sections ## repliées).
+				wo.foldlevel = 1
 			end
 
 			if client and client:supports_method("textDocument/documentHighlight", event.buf) then
@@ -712,8 +724,18 @@ do
 		stylua = {}, -- Used to format Lua code
 
 		-- Panache : LSP, formateur et linter pour Markdown / Quarto
-		-- (commande, types de fichiers et racine fournis par nvim-lspconfig)
 		-- https://github.com/jolars/panache
+		--
+		-- La clé « panache » est le nom du serveur pour nvim-lspconfig, dont le
+		-- fichier lsp/panache.lua fournit déjà la commande (panache lsp), les
+		-- types de fichiers (markdown, quarto, rmd) et la recherche de la racine
+		-- du projet (panache.toml, _quarto.yml, .git...).
+		-- La valeur {} garde ces réglages par défaut ; pour en changer, les
+		-- ajouter ici, comme pour texlab.
+		-- Plus bas, ce tableau sert à la fois à installer le serveur via Mason
+		-- (mason-tool-installer) et à l'activer (vim.lsp.config / vim.lsp.enable).
+		-- Le réglage de panache lui-même (saveur, largeur, règles du linter) se
+		-- fait dans un fichier panache.toml à la racine de chaque projet.
 		panache = {},
 
 		-- Special Lua Config, as recommended by neovim help docs
@@ -780,9 +802,13 @@ do
 
 	require("mason-tool-installer").setup({
 		ensure_installed = ensure_installed,
-		-- Mise à jour automatique des outils (en arrière-plan, au démarrage),
-		-- au plus une vérification par jour
+		-- Mise à jour automatique : au démarrage, en plus d'installer ce qui
+		-- manque, les outils ayant une nouvelle version sont mis à jour
+		-- (en arrière-plan). Concerne tous les outils de la liste, pas seulement
+		-- panache.
 		auto_update = true,
+		-- La vérification n'est refaite que si la précédente date de plus de
+		-- 24 heures.
 		debounce_hours = 24,
 	})
 
