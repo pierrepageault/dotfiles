@@ -609,6 +609,29 @@ do
 				map("<leader>lv", "<cmd>LspTexlabForward<cr>", "[L]atex view (forward search)")
 			end
 
+			-- Repliement (folding) fourni par panache : sections et blocs ::: { }
+			--
+			--   | Touche  | Effet                                          |
+			--   |---------|------------------------------------------------|
+			--   | za      | ouvrir / fermer le pli sous le curseur         |
+			--   | zM / zR | tout replier / tout déplier                    |
+			--   | zm / zr | replier / déplier d'un niveau supplémentaire   |
+			--   | zj / zk | aller au pli suivant / précédent               |
+			--
+			-- NB : zM replie aussi le titre # du chapitre (tout tient sur une ligne) ;
+			-- enchaîner zr pour voir les sections ##, puis zr pour les ###.
+			if client and client.name == "panache" then
+				local win = vim.fn.bufwinid(event.buf)
+				if win == -1 then
+					win = vim.api.nvim_get_current_win()
+				end
+				local wo = vim.wo[win][0]
+				wo.foldmethod = "expr"
+				wo.foldexpr = "v:lua.vim.lsp.foldexpr()"
+				wo.foldtext = "v:lua.vim.lsp.foldtext()"
+				wo.foldlevel = 1 -- à l'ouverture : titre # visible, sections ## repliées (plan du chapitre)
+			end
+
 			if client and client:supports_method("textDocument/documentHighlight", event.buf) then
 				local highlight_augroup = vim.api.nvim_create_augroup("kickstart-lsp-highlight", { clear = false })
 				vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
@@ -688,6 +711,11 @@ do
 
 		stylua = {}, -- Used to format Lua code
 
+		-- Panache : LSP, formateur et linter pour Markdown / Quarto
+		-- (commande, types de fichiers et racine fournis par nvim-lspconfig)
+		-- https://github.com/jolars/panache
+		panache = {},
+
 		-- Special Lua Config, as recommended by neovim help docs
 		lua_ls = {
 			on_init = function(client)
@@ -750,7 +778,13 @@ do
 		-- You can add other tools here that you want Mason to install
 	})
 
-	require("mason-tool-installer").setup({ ensure_installed = ensure_installed })
+	require("mason-tool-installer").setup({
+		ensure_installed = ensure_installed,
+		-- Mise à jour automatique des outils (en arrière-plan, au démarrage),
+		-- au plus une vérification par jour
+		auto_update = true,
+		debounce_hours = 24,
+	})
 
 	for name, server in pairs(servers) do
 		vim.lsp.config(name, server)
@@ -905,7 +939,8 @@ do
 		"query",
 		"vim",
 		"vimdoc",
-		"latex"
+		"latex",
+		"yaml", -- en-têtes YAML des fichiers Markdown (injection)
 	}
 	require("nvim-treesitter").install(parsers)
 
