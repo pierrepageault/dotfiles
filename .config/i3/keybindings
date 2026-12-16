@@ -67,7 +67,7 @@ F1
 +Shift+Right move right
 
 # split in horizontal orientation
-+h split h
++s split h
 
 # split in vertical orientation
 +v split v
@@ -76,9 +76,7 @@ F1
 +f fullscreen toggle
 
 # change container layout (stacked, tabbed, toggle split)
-+s layout stacking
-+g layout tabbed
-+e layout toggle split
++g layout toggle split
 
 # toggle tiling / floating
 +Shift+space floating toggle

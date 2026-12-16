@@ -256,6 +256,8 @@ bindsym $mod+f fullscreen toggle
 # bindsym $mod+s layout stacking
 # bindsym $mod+g layout tabbed
 # bindsym $mod+e layout toggle split
+# bascule le conteneur entre côte à côte et l'une sous l'autre
+bindsym $mod+g layout toggle split
 
 # toggle tiling / floating
 bindsym $mod+Shift+space floating toggle
