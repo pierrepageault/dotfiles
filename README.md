@@ -162,14 +162,14 @@ gh repo rename NOUVEAU_NOM -R pierrepageault/ANCIEN_NOM
 
 Chaque dossier de `~/travail` est un dépôt Git indépendant ; `~/travail` lui-même n'est pas un dépôt.
 
-| Dossier | Dépôt GitHub | Visibilité | Contenu |
-|---|---|---|---|
-| `cours/book_tsi2` | `tsi2` | public | Cours de TSI2 (livre Quarto, publié sur https://pierrepageault.github.io/tsi2/) |
-| `gestion` | `gestion` | **privé** | Liste des élèves, notes, bases de données (données personnelles : ne jamais rendre public) |
-| `latex` | `latex` | privé | Ressources LaTeX (devoirs, DS, DM) |
-| `colles` | `colles` | privé | Colles MP* et TSI2 |
-| `cv` | `cv` | privé | CV (sources LaTeX) |
-| `lettres` | `lettres` | privé | Lettres |
+| Dossier | Dépôt GitHub |
+|---|---|
+| `cours/book_tsi2` | `tsi2` |
+| `gestion` | `gestion` |
+| `latex` | `latex` |
+| `colles` | `colles` |
+| `cv` | `cv` |
+| `lettres` | `lettres` |
 
 > Le dossier local du cours s'appelle `book_tsi2`, mais le dépôt GitHub garde le nom `tsi2` :
 > le renommer changerait l'adresse du site publié avec GitHub Pages.
