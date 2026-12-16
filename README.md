@@ -2,7 +2,9 @@
 
 Mes fichiers de configuration, sauvegardés dans un **dépôt Git bare**.
 
-Le dépôt se trouve dans `~/.dotfiles` et l'arbre de travail est directement `$HOME`. Les fichiers restent à leur place, sans liens symboliques ni outil supplémentaire.
+Le dépôt se trouve dans `~/.dotfiles` et l'arbre de travail est directement
+`$HOME`. Les fichiers restent à leur place, sans liens symboliques ni outil
+supplémentaire.
 
 ---
 
@@ -17,7 +19,8 @@ echo "alias dotfiles='git --git-dir=\$HOME/.dotfiles/ --work-tree=\$HOME'" >> ~/
 
 > Sous zsh, ajoutez l'alias à `~/.zshrc` à la place.
 
-L'option `status.showUntrackedFiles no` évite que tout le contenu de `$HOME` apparaisse dans `dotfiles status`.
+L'option `status.showUntrackedFiles no` évite que tout le contenu de `$HOME`
+apparaisse dans `dotfiles status`.
 
 ---
 
