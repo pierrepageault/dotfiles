@@ -160,14 +160,14 @@ gh repo rename NOUVEAU_NOM -R pierrepageault/ANCIEN_NOM
 
 ## Dépôts de travail (`~/Travail`)
 
-`~/Travail` et ses sous-dossiers `tsi2/` et `latex/` sont de simples dossiers ; chaque dossier « feuille » est un dépôt Git indépendant :
+`~/Travail` et ses sous-dossiers `tsi2/` et `overleaf/` sont de simples dossiers ; chaque dossier « feuille » est un dépôt Git indépendant :
 
 ```
 ~/Travail/
 ├── tsi2/
 │   ├── book/       dépôt tsi2     cours de TSI2 (livre Quarto, publié sur GitHub Pages)
 │   └── gestion/    dépôt gestion
-├── latex/
+├── overleaf/
 │   └── devoirs/    dépôt devoirs
 ├── colles/         dépôt colles
 ├── cv/             dépôt cv
@@ -182,19 +182,19 @@ gh repo rename NOUVEAU_NOM -R pierrepageault/ANCIEN_NOM
 `~/.zshrc` définit des raccourcis vers ces dossiers :
 
 - `cd ~book`, `cp sujet.pdf ~devoirs/CCS/`… : noms courts (`hash -d`), utilisables partout comme un `~`
-  (`~tsi2`, `~book`, `~gestion`, `~latex`, `~devoirs`, `~colles`) ;
+  (`~tsi2`, `~book`, `~gestion`, `~overleaf`, `~devoirs`, `~colles`) ;
 - `cd book`, `cd devoirs`, `cd colles` (ou simplement `colles`) depuis n'importe quel dossier,
-  grâce à `cdpath=(~/Travail ~/Travail/tsi2 ~/Travail/latex)`.
+  grâce à `cdpath=(~/Travail ~/Travail/tsi2 ~/Travail/overleaf)`.
 
 ### Clonage sur une nouvelle machine
 
 Après `gh auth login` (ou avec une clé SSH déclarée sur GitHub) :
 
 ```bash
-mkdir -p ~/Travail/tsi2 ~/Travail/latex && cd ~/Travail
+mkdir -p ~/Travail/tsi2 ~/Travail/overleaf && cd ~/Travail
 git clone git@github.com:pierrepageault/tsi2.git    tsi2/book
 git clone git@github.com:pierrepageault/gestion.git tsi2/gestion
-git clone git@github.com:pierrepageault/devoirs.git latex/devoirs
+git clone git@github.com:pierrepageault/devoirs.git overleaf/devoirs
 for r in colles cv lettres; do
   git clone git@github.com:pierrepageault/$r.git
 done

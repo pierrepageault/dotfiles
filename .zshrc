@@ -123,10 +123,10 @@ hash -d Travail=~/Travail
 hash -d tsi2=~/Travail/tsi2
 hash -d book=~/Travail/tsi2/book
 hash -d gestion=~/Travail/tsi2/gestion
-hash -d latex=~/Travail/latex
-hash -d devoirs=~/Travail/latex/devoirs
+hash -d overleaf=~/Travail/overleaf
+hash -d devoirs=~/Travail/overleaf/devoirs
 hash -d colles=~/Travail/colles
 
 # « cd book », « cd devoirs », « cd colles »… fonctionnent depuis n'importe
 # quel dossier (et grâce à auto_cd, taper simplement « colles » suffit)
-cdpath=(~/Travail ~/Travail/tsi2 ~/Travail/latex)
+cdpath=(~/Travail ~/Travail/tsi2 ~/Travail/overleaf)
