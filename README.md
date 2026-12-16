@@ -72,7 +72,7 @@ Après une installation d'**EndeavourOS (édition i3)**, la plupart des outils u
 ```bash
 sudo pacman -S \
   alacritty ttf-jetbrains-mono-nerd picom keyd xorg-xset imagemagick \
-  zsh git uv xclip \
+  zsh git github-cli uv xclip \
   neovim tree-sitter-cli zathura zathura-pdf-poppler pandoc-cli
 yay -S quarto-cli-bin
 ```
@@ -96,6 +96,7 @@ Sans eux, les parties de la config concernées échouent **sans message d'erreur
 |---|---|
 | `zsh` | Shell (avec Oh My Zsh, voir ci-dessous) |
 | `git` | Gestion de versions, nécessaire pour ce dépôt |
+| `github-cli` | Commande `gh` : gestion des dépôts GitHub (création, renommage, visibilité…) depuis le terminal (voir ci-dessous) |
 | `uv` | Gestionnaire de paquets et d'environnements Python |
 | `xclip` | Presse-papiers X11, utilisé par Neovim (`clipboard = "unnamedplus"`) |
 
@@ -134,6 +135,70 @@ sudo systemctl enable --now keyd
 ```
 
 Après une modification du fichier : `sudo keyd reload`.
+
+---
+
+## GitHub CLI (`gh`)
+
+`gh` (paquet `github-cli`, dans la liste ci-dessus) permet de gérer les dépôts GitHub depuis le terminal. Après l'installation, connectez-le au compte GitHub :
+
+```bash
+gh auth login
+```
+
+Choisir **GitHub.com**, puis **SSH** (les dépôts utilisent des adresses `git@github.com:…`), puis **Login with a web browser**, et valider le code dans le navigateur. Vérifier ensuite avec `gh auth status`.
+
+Commandes utiles :
+
+```bash
+gh repo list                                   # dépôts et visibilité (public / privé)
+gh repo create NOM --private --source . --push # publier un dépôt local en privé
+gh repo rename NOUVEAU_NOM -R pierrepageault/ANCIEN_NOM
+```
+
+---
+
+## Dépôts de travail (`~/travail`)
+
+Chaque dossier de `~/travail` est un dépôt Git indépendant ; `~/travail` lui-même n'est pas un dépôt.
+
+| Dossier | Dépôt GitHub | Visibilité | Contenu |
+|---|---|---|---|
+| `cours/book_tsi2` | `tsi2` | public | Cours de TSI2 (livre Quarto, publié sur https://pierrepageault.github.io/tsi2/) |
+| `gestion` | `gestion` | **privé** | Liste des élèves, notes, bases de données (données personnelles : ne jamais rendre public) |
+| `latex` | `latex` | privé | Ressources LaTeX (devoirs, DS, DM) |
+| `colles` | `colles` | privé | Colles MP* et TSI2 |
+| `cv` | `cv` | privé | CV (sources LaTeX) |
+| `lettres` | `lettres` | privé | Lettres |
+
+> Le dossier local du cours s'appelle `book_tsi2`, mais le dépôt GitHub garde le nom `tsi2` :
+> le renommer changerait l'adresse du site publié avec GitHub Pages.
+
+### Clonage sur une nouvelle machine
+
+Après `gh auth login` (ou avec une clé SSH déclarée sur GitHub) :
+
+```bash
+mkdir -p ~/travail/cours
+cd ~/travail
+git clone git@github.com:pierrepageault/tsi2.git cours/book_tsi2
+for r in gestion latex colles cv lettres; do
+  git clone git@github.com:pierrepageault/$r.git
+done
+```
+
+Puis recréer les environnements Python (ils ne sont pas versionnés) :
+
+```bash
+# Cours : Python utilisé par Quarto (voir _environment)
+cd ~/travail/cours/book_tsi2
+uv venv --python 3.14 .venv
+uv pip install --python .venv/bin/python -r requirements.txt
+
+# Gestion : scripts d'analyse des DS
+cd ~/travail/gestion/promo/ds
+uv sync
+```
 
 ---
 
