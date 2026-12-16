@@ -1,18 +1,13 @@
-EndeavourOS i3wm Keybindings cheat sheet:
+Aide-mémoire des raccourcis i3 (config personnalisée)
 
---> to update this run the following command:
-wget --backups=1 https://raw.githubusercontent.com/endeavouros-team/endeavouros-i3wm-setup/main/.config/i3/keybindings -P ~/.config/i3/
-
-All sources and updates are available at GitHub:
-https://github.com/endeavouros-team/endeavouros-i3wm-setup
-
-For reference consult our WIKI:
-https://discovery.endeavouros.com/window-tiling-managers/i3-wm/
+Basé sur EndeavourOS i3wm : https://github.com/endeavouros-team/endeavouros-i3wm-setup
+Wiki : https://discovery.endeavouros.com/window-tiling-managers/i3-wm/
+(Ne pas le remplacer par la version d'EndeavourOS : il décrit la config personnalisée.)
 
  = windows key
 
-# start xfce4-terminal
-+Return 
+# open a terminal (Alacritty)
++Return
 
 # kill focused window
 +q
@@ -26,9 +21,8 @@ https://discovery.endeavouros.com/window-tiling-managers/i3-wm/
 # fancy exit-menu on bottom right:
 +Shift+e
 
-# Lock the system
-# lock with a picture or blurring the screen (options in config)
-+l
+# Lock the system (blurred screen)
++x
 
 # reload the configuration file
 +Shift+c
@@ -39,14 +33,26 @@ https://discovery.endeavouros.com/window-tiling-managers/i3-wm/
 # keybinding in fancy rofi (automated)
 F1
 
-# full keybinding list in editor:
-+F1
+## Workspaces
+
+# switch to workspace 1..10 / move focused window to it
++1 … +0
++Shift+1 … +Shift+0
+
+# next / previous workspace
++Tab
++Shift+Tab
+
+# open new empty workspace
++Shift+n
+
+## Windows
 
 # change window focus
-+j focus left
-+k focus down
-+b focus up
-+o focus right
++h focus left
++j focus down
++k focus up
++l focus right
 
 # alternatively, you can use the cursor keys:
 +Left focus left
@@ -55,10 +61,10 @@ F1
 +Right focus right
 
 # move a focused window
-+Shift+j move left
-+Shift+k move down
-+Shift+b move up
-+Shift+o move right
++Shift+h move left
++Shift+j move down
++Shift+k move up
++Shift+l move right
 
 # alternatively, you can use the cursor keys:
 +Shift+Left move left
@@ -66,17 +72,15 @@ F1
 +Shift+Up move up
 +Shift+Right move right
 
-# split in horizontal orientation
+# next window opens beside (split h) / below (split v)
 +s split h
-
-# split in vertical orientation
 +v split v
+
+# toggle the container between side by side and stacked
++g layout toggle split
 
 # enter fullscreen mode for the focused container
 +f fullscreen toggle
-
-# change container layout (stacked, tabbed, toggle split)
-+g layout toggle split
 
 # toggle tiling / floating
 +Shift+space floating toggle
@@ -87,18 +91,26 @@ F1
 # focus the parent container
 +a focus parent
 
-# focus the child container
-#+d focus child
-
-# resize floating window
-+right mouse button
+# move / resize floating window
++left mouse button (move)
++right mouse button (resize)
 
 ## Multimedia Keys
 
-# Redirect sound to headphones
+# switch audio output device
 +p
+
+# fine volume control (1 %)
++Volume up / down
+
+# power profiles menu
++Shift+p
 
 ## App shortcuts
 +w starts Firefox
 +e starts Thunar
- Button screenshot
+
+## Screenshots (saved in ~)
+Print            whole screen
++Print         focused window
++Shift+Print   select a window or rectangle

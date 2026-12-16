@@ -36,7 +36,7 @@ dotfiles push
 Premier envoi vers un dépôt distant :
 
 ```bash
-dotfiles remote add origin git@github.com:VOTRE_USER/dotfiles.git
+dotfiles remote add origin git@github.com:pierrepageault/dotfiles.git
 dotfiles push -u origin main
 ```
 
@@ -46,7 +46,7 @@ dotfiles push -u origin main
 
 ```bash
 echo ".dotfiles" >> $HOME/.gitignore
-git clone --bare git@github.com:VOTRE_USER/dotfiles.git $HOME/.dotfiles
+git clone --bare git@github.com:pierrepageault/dotfiles.git $HOME/.dotfiles
 alias dotfiles='git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME'
 dotfiles checkout
 dotfiles config --local status.showUntrackedFiles no
@@ -90,6 +90,9 @@ Sans eux, les parties de la config concernées échouent **sans message d'erreur
 | `xorg-xset` | Fournit `xset` : répétition des touches (`xset r rate 200 50`) et mise en veille de l'écran (`xset s 480 dpms 600 600 600`) |
 | `imagemagick` | Fournit `magick`, qui floute la capture de l'écran de verrouillage (`$mod+x`, `scripts/blur-lock`) |
 
+> **Plusieurs écrans** : pour régler la disposition des écrans au démarrage, créez le script
+> `~/.screenlayout/monitor.sh` avec `arandr`, puis décommentez la ligne qui le lance dans `~/.config/i3/config`.
+
 ### Terminal et outils
 
 | Paquet | Rôle |
@@ -114,8 +117,12 @@ Sans eux, les parties de la config concernées échouent **sans message d'erreur
 
 Oh My Zsh n'est pas un paquet : il s'installe dans `~/.oh-my-zsh` avec le script officiel (voir https://ohmyz.sh). `~/.zshrc` s'attend à le trouver là.
 
-> **Plusieurs écrans** : pour régler la disposition des écrans au démarrage, créez le script
-> `~/.screenlayout/monitor.sh` avec `arandr`, puis décommentez la ligne qui le lance dans `~/.config/i3/config`.
+Deux des plugins activés dans `~/.zshrc` ne sont pas fournis avec Oh My Zsh : il faut les cloner (sinon zsh affiche une erreur au démarrage) :
+
+```bash
+git clone https://github.com/zsh-users/zsh-autosuggestions ~/.oh-my-zsh/custom/plugins/zsh-autosuggestions
+git clone https://github.com/zsh-users/zsh-syntax-highlighting ~/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting
+```
 
 ### keyd : Caps Lock → Échap / Ctrl
 
@@ -135,6 +142,20 @@ sudo systemctl enable --now keyd
 ```
 
 Après une modification du fichier : `sudo keyd reload`.
+
+---
+
+## Problèmes connus
+
+### libinput 1.33.0 fait planter Xorg
+
+Avec libinput 1.33.0, Xorg plante (assertion dans `libinput_dispatch`) : la session se ferme d'un coup et l'écran de connexion réapparaît, comme une déconnexion. La version 1.32.0 fonctionne. Après l'installation, revenir à la 1.32.0 si besoin (`sudo pacman -U` avec le paquet du cache `/var/cache/pacman/pkg/`, ou depuis l'Arch Linux Archive), puis bloquer sa mise à jour dans `/etc/pacman.conf`, section `[options]` :
+
+```
+IgnorePkg = libinput
+```
+
+Retirer cette ligne quand une version corrigée (1.33.1 ou plus) est disponible.
 
 ---
 
@@ -221,6 +242,6 @@ uv sync
 - **Jamais `dotfiles add .`** : cette commande ajouterait tout le dossier personnel. Ajoutez toujours les fichiers un par un.
 - **Réglages propres à une machine** : gardez-les dans un fichier local non suivi, chargé depuis la config principale :
   ```bash
-  [ -f ~/.bashrc.local ] && . ~/.bashrc.local
+  [ -f ~/.zshrc.local ] && . ~/.zshrc.local
   ```
   Une autre solution est d'utiliser une branche par machine.

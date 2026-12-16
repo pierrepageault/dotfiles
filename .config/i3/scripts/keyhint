@@ -13,7 +13,7 @@ Main() {
         "+enter" "open a terminal" ""
         "+Shift+n" "new empty workspace" ""
         "+w" "open Browser" ""
-        "+n" "open Filebrowser" ""
+        "+e" "open Filebrowser" ""
         "+d" "app menu" ""
         "+q" "close focused app" ""
         "Print-key" "screenshot" ""
