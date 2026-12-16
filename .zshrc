@@ -118,15 +118,6 @@ alias dotfiles='git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME'
 # ------------------------------------------------------------
 # Raccourcis vers les dossiers de travail (~/Travail)
 # ------------------------------------------------------------
-# Noms courts utilisables comme un « ~ » : cd ~tsi2, cp x ~devoirs/CCS/
-hash -d travail=~/Travail
-hash -d tsi2=~/Travail/tsi2
-hash -d book=~/Travail/tsi2/book
-hash -d gestion=~/Travail/tsi2/gestion
-hash -d overleaf=~/Travail/overleaf
-hash -d devoirs=~/Travail/overleaf/devoirs
-hash -d colles=~/Travail/colles
-
-# « cd book », « cd devoirs », « cd colles »… fonctionnent depuis n'importe
-# quel dossier (et grâce à auto_cd, taper simplement « colles » suffit)
+# Taper simplement « book », « devoirs », « colles »… depuis n'importe quel
+# dossier pour y aller (cdpath + auto_cd, activé par Oh My Zsh)
 cdpath=(~/Travail ~/Travail/tsi2 ~/Travail/overleaf)

@@ -200,12 +200,10 @@ gh repo rename NOUVEAU_NOM -R pierrepageault/ANCIEN_NOM
 
 ### Raccourcis dans zsh
 
-`~/.zshrc` définit des raccourcis vers ces dossiers :
+Grâce à `cdpath=(~/Travail ~/Travail/tsi2 ~/Travail/overleaf)` dans `~/.zshrc` (et à l'option `auto_cd` d'Oh My Zsh), il suffit de taper le nom d'un dossier de travail (`book`, `gestion`, `devoirs`, `colles`, `cv`, `lettres`) pour y aller, depuis n'importe quel dossier.
 
-- `cd ~book`, `cp sujet.pdf ~devoirs/CCS/`… : noms courts (`hash -d`), utilisables partout comme un `~`
-  (`~travail`, `~tsi2`, `~book`, `~gestion`, `~overleaf`, `~devoirs`, `~colles`) ;
-- `cd book`, `cd devoirs`, `cd colles` (ou simplement `colles`) depuis n'importe quel dossier,
-  grâce à `cdpath=(~/Travail ~/Travail/tsi2 ~/Travail/overleaf)`.
+> Un nom de dossier identique à une commande lance la commande au lieu d'ouvrir le dossier :
+> c'est pourquoi le dossier des ressources LaTeX s'appelle `overleaf` et non `latex`.
 
 ### Clonage sur une nouvelle machine
 
