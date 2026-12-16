@@ -639,9 +639,9 @@ do
 				wo.foldexpr = "v:lua.vim.lsp.foldexpr()"
 				-- Texte affiché sur un pli fermé : la première ligne de la zone.
 				wo.foldtext = "v:lua.vim.lsp.foldtext()"
-				-- Seuls les plis de niveau 1 (le titre #) restent ouverts :
-				-- à l'ouverture, on voit le plan du chapitre (sections ## repliées).
-				wo.foldlevel = 1
+				-- À l'ouverture, tout est déplié (99 = plus profond que tout pli réel).
+				-- Pour voir le plan du chapitre : zM puis zr (ou mettre 1 ici).
+				wo.foldlevel = 99
 			end
 
 			if client and client:supports_method("textDocument/documentHighlight", event.buf) then
