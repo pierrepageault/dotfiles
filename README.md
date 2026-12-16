@@ -113,8 +113,8 @@ Sans eux, les parties de la config concernées échouent **sans message d'erreur
 
 Oh My Zsh n'est pas un paquet : il s'installe dans `~/.oh-my-zsh` avec le script officiel (voir https://ohmyz.sh). `~/.zshrc` s'attend à le trouver là.
 
-> **Fichier manquant** : la config lance `~/.screenlayout/monitor.sh`, qui n'existe pas actuellement.
-> Créez-le avec `arandr` (ou `xrandr`) ou supprimez la ligne.
+> **Plusieurs écrans** : pour régler la disposition des écrans au démarrage, créez le script
+> `~/.screenlayout/monitor.sh` avec `arandr`, puis décommentez la ligne qui le lance dans `~/.config/i3/config`.
 
 ### keyd : Caps Lock → Échap / Ctrl
 
