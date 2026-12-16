@@ -158,32 +158,34 @@ gh repo rename NOUVEAU_NOM -R pierrepageault/ANCIEN_NOM
 
 ---
 
-## Dépôts de travail (`~/travail`)
+## Dépôts de travail (`~/Travail`)
 
-Chaque dossier de `~/travail` est un dépôt Git indépendant ; `~/travail` lui-même n'est pas un dépôt.
+Chaque dossier de `~/Travail` est un dépôt Git indépendant ; `~/Travail` lui-même n'est pas un dépôt. Les dossiers portent le même nom que leur dépôt GitHub :
 
-| Dossier | Dépôt GitHub |
-|---|---|
-| `cours/book_tsi2` | `tsi2` |
-| `gestion` | `gestion` |
-| `latex/devoirs` | `devoirs` |
-| `colles` | `colles` |
-| `cv` | `cv` |
-| `lettres` | `lettres` |
+```
+~/Travail/
+├── tsi2/       cours de TSI2 (livre Quarto, publié sur GitHub Pages)
+├── devoirs/
+├── gestion/
+├── colles/
+├── cv/
+└── lettres/
+```
 
-> Le dossier local du cours s'appelle `book_tsi2`, mais le dépôt GitHub garde le nom `tsi2` :
-> le renommer changerait l'adresse du site publié avec GitHub Pages.
+### Raccourcis dans zsh
+
+`~/.zshrc` définit des raccourcis vers ces dossiers :
+
+- `cd ~tsi2`, `cp sujet.pdf ~devoirs/CCS/`… : noms courts (`hash -d`), utilisables partout comme un `~` ;
+- `cd colles` (ou simplement `colles`) depuis n'importe quel dossier, grâce à `cdpath=(~/Travail)`.
 
 ### Clonage sur une nouvelle machine
 
 Après `gh auth login` (ou avec une clé SSH déclarée sur GitHub) :
 
 ```bash
-mkdir -p ~/travail/cours ~/travail/latex
-cd ~/travail
-git clone git@github.com:pierrepageault/tsi2.git cours/book_tsi2
-git clone git@github.com:pierrepageault/devoirs.git latex/devoirs
-for r in gestion colles cv lettres; do
+mkdir -p ~/Travail && cd ~/Travail
+for r in tsi2 devoirs gestion colles cv lettres; do
   git clone git@github.com:pierrepageault/$r.git
 done
 ```
@@ -192,12 +194,12 @@ Puis recréer les environnements Python (ils ne sont pas versionnés) :
 
 ```bash
 # Cours : Python utilisé par Quarto (voir _environment)
-cd ~/travail/cours/book_tsi2
+cd ~/Travail/tsi2
 uv venv --python 3.14 .venv
 uv pip install --python .venv/bin/python -r requirements.txt
 
 # Gestion : scripts d'analyse des DS
-cd ~/travail/gestion/promo/ds
+cd ~/Travail/gestion/promo/ds
 uv sync
 ```
 

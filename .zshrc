@@ -114,3 +114,19 @@ export PATH="/usr/local/texlive/2026/bin/x86_64-linux:$PATH"
 export MANPATH="/usr/local/texlive/2026/texmf-dist/doc/man:$MANPATH"
 export INFOPATH="/usr/local/texlive/2026/texmf-dist/doc/info:$INFOPATH"
 alias dotfiles='git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME'
+
+# ------------------------------------------------------------
+# Raccourcis vers les dossiers de travail (~/Travail)
+# ------------------------------------------------------------
+# Noms courts utilisables comme un « ~ » : cd ~tsi2, cp x ~devoirs/CCS/
+hash -d Travail=~/Travail
+hash -d tsi2=~/Travail/tsi2
+hash -d devoirs=~/Travail/devoirs
+hash -d gestion=~/Travail/gestion
+hash -d colles=~/Travail/colles
+hash -d cv=~/Travail/cv
+hash -d lettres=~/Travail/lettres
+
+# « cd tsi2 », « cd colles »… fonctionnent depuis n'importe quel dossier
+# (et grâce à auto_cd, taper simplement « colles » suffit)
+cdpath=(~/Travail)
