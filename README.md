@@ -65,6 +65,78 @@ dotfiles checkout
 
 ---
 
+## Paquets à installer
+
+Après une installation d'**EndeavourOS (édition i3)**, la plupart des outils utilisés par la config sont déjà présents (i3blocks, rofi, dunst, feh, scrot, thunar, brightnessctl…). Voici les paquets à ajouter :
+
+```bash
+sudo pacman -S \
+  alacritty ttf-jetbrains-mono-nerd picom keyd xorg-xset imagemagick \
+  zsh git uv xclip \
+  neovim tree-sitter-cli zathura zathura-pdf-poppler pandoc-cli
+yay -S quarto-cli-bin
+```
+
+Sans eux, les parties de la config concernées échouent **sans message d'erreur** (i3 n'affiche pas les erreurs des `exec`).
+
+### Bureau i3
+
+| Paquet | Rôle |
+|---|---|
+| `alacritty` | Terminal (`$mod+Entrée`) |
+| `ttf-jetbrains-mono-nerd` | Police d'Alacritty (`JetBrainsMono Nerd Font`) |
+| `picom` | Compositeur (transparence, ombres), lancé au démarrage d'i3 |
+| `keyd` | Remappage de Caps Lock (voir ci-dessous) |
+| `xorg-xset` | Fournit `xset` : répétition des touches (`xset r rate 200 50`) et mise en veille de l'écran (`xset s 480 dpms 600 600 600`) |
+| `imagemagick` | Fournit `magick`, qui floute la capture de l'écran de verrouillage (`$mod+x`, `scripts/blur-lock`) |
+
+### Terminal et outils
+
+| Paquet | Rôle |
+|---|---|
+| `zsh` | Shell (avec Oh My Zsh, voir ci-dessous) |
+| `git` | Gestion de versions, nécessaire pour ce dépôt |
+| `uv` | Gestionnaire de paquets et d'environnements Python |
+| `xclip` | Presse-papiers X11, utilisé par Neovim (`clipboard = "unnamedplus"`) |
+
+### Neovim, rédaction et documents
+
+| Paquet | Rôle |
+|---|---|
+| `neovim` | Éditeur ; les serveurs LSP (**panache** pour Markdown / Quarto, **texlab** pour LaTeX, **lua-language-server**) et le formateur **stylua** sont installés automatiquement par Mason au premier lancement (`mason-tool-installer`) |
+| `tree-sitter-cli` | Compilation des analyseurs treesitter (`nvim-treesitter`) |
+| `zathura`, `zathura-pdf-poppler` | Lecteur PDF (le second paquet ajoute la prise en charge des PDF) |
+| `pandoc-cli` | Conversion de documents (Markdown, LaTeX, Word…) |
+| `quarto-cli-bin` *(AUR)* | Publication de documents Quarto (`.qmd`) |
+
+### Oh My Zsh
+
+Oh My Zsh n'est pas un paquet : il s'installe dans `~/.oh-my-zsh` avec le script officiel (voir https://ohmyz.sh). `~/.zshrc` s'attend à le trouver là.
+
+> **Fichier manquant** : la config lance `~/.screenlayout/monitor.sh`, qui n'existe pas actuellement.
+> Créez-le avec `arandr` (ou `xrandr`) ou supprimez la ligne.
+
+### keyd : Caps Lock → Échap / Ctrl
+
+La configuration de keyd est dans `/etc`, hors de `$HOME` : elle n'est donc **pas** suivie par ce dépôt et doit être recréée à la main.
+
+```bash
+sudo mkdir -p /etc/keyd
+sudo tee /etc/keyd/default.conf > /dev/null << 'EOF'
+[ids]
+*
+
+[main]
+# Caps Lock : Échap si appui bref, Ctrl si maintenu
+capslock = overload(control, esc)
+EOF
+sudo systemctl enable --now keyd
+```
+
+Après une modification du fichier : `sudo keyd reload`.
+
+---
+
 ## ⚠️ Règles importantes
 
 - **Jamais de secrets** : pas de clés SSH privées (`~/.ssh/id_*`), de jetons d'API ni de fichiers `.env`.
