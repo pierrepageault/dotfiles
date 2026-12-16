@@ -166,7 +166,7 @@ Chaque dossier de `~/travail` est un dépôt Git indépendant ; `~/travail` lui-
 |---|---|
 | `cours/book_tsi2` | `tsi2` |
 | `gestion` | `gestion` |
-| `latex` | `latex` |
+| `latex/devoirs` | `devoirs` |
 | `colles` | `colles` |
 | `cv` | `cv` |
 | `lettres` | `lettres` |
@@ -179,10 +179,11 @@ Chaque dossier de `~/travail` est un dépôt Git indépendant ; `~/travail` lui-
 Après `gh auth login` (ou avec une clé SSH déclarée sur GitHub) :
 
 ```bash
-mkdir -p ~/travail/cours
+mkdir -p ~/travail/cours ~/travail/latex
 cd ~/travail
 git clone git@github.com:pierrepageault/tsi2.git cours/book_tsi2
-for r in gestion latex colles cv lettres; do
+git clone git@github.com:pierrepageault/devoirs.git latex/devoirs
+for r in gestion colles cv lettres; do
   git clone git@github.com:pierrepageault/$r.git
 done
 ```
