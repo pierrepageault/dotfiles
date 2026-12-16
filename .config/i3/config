@@ -438,6 +438,9 @@ exec --no-startup-id sleep 1 && feh --bg-fill /usr/share/endeavouros/backgrounds
 # set powersavings for display:
 exec --no-startup-id xset s 480 dpms 600 600 600
 
+# key repeat sensitivity 
+exec --no-startup-id xset r rate 200 50
+
 # disable power saving (for example if using xscreensaver)
 #exec --no-startup-id xset -dpms
 
