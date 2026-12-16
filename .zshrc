@@ -126,8 +126,6 @@ hash -d gestion=~/Travail/tsi2/gestion
 hash -d latex=~/Travail/latex
 hash -d devoirs=~/Travail/latex/devoirs
 hash -d colles=~/Travail/colles
-hash -d cv=~/Travail/cv
-hash -d lettres=~/Travail/lettres
 
 # « cd book », « cd devoirs », « cd colles »… fonctionnent depuis n'importe
 # quel dossier (et grâce à auto_cd, taper simplement « colles » suffit)
