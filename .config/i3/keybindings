@@ -91,6 +91,9 @@ F1
 # focus the parent container
 +a focus parent
 
+# resize mode: h/j/k/l or arrows to resize, Enter or Escape to quit
++r
+
 # move / resize floating window
 +left mouse button (move)
 +right mouse button (resize)
