@@ -119,7 +119,7 @@ alias dotfiles='git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME'
 # Raccourcis vers les dossiers de travail (~/Travail)
 # ------------------------------------------------------------
 # Noms courts utilisables comme un « ~ » : cd ~tsi2, cp x ~devoirs/CCS/
-hash -d Travail=~/Travail
+hash -d travail=~/Travail
 hash -d tsi2=~/Travail/tsi2
 hash -d book=~/Travail/tsi2/book
 hash -d gestion=~/Travail/tsi2/gestion

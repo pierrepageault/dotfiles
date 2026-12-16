@@ -203,7 +203,7 @@ gh repo rename NOUVEAU_NOM -R pierrepageault/ANCIEN_NOM
 `~/.zshrc` définit des raccourcis vers ces dossiers :
 
 - `cd ~book`, `cp sujet.pdf ~devoirs/CCS/`… : noms courts (`hash -d`), utilisables partout comme un `~`
-  (`~tsi2`, `~book`, `~gestion`, `~overleaf`, `~devoirs`, `~colles`) ;
+  (`~travail`, `~tsi2`, `~book`, `~gestion`, `~overleaf`, `~devoirs`, `~colles`) ;
 - `cd book`, `cd devoirs`, `cd colles` (ou simplement `colles`) depuis n'importe quel dossier,
   grâce à `cdpath=(~/Travail ~/Travail/tsi2 ~/Travail/overleaf)`.
 
