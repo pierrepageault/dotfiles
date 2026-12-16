@@ -37,5 +37,5 @@ vim.keymap.set("n", "<leader>mp", function()
 	else
 		vim.cmd("LivePreview start")
 	end
-end, { desc = "[M]arkdown : a[P]erçu dans le navigateur" })
+end, { desc = "[M]arkdown [P]review" })
 require("which-key").add({ { "<leader>m", group = "[M]arkdown" } })
