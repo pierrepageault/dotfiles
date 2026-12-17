@@ -47,11 +47,6 @@
         "body": "\\binom{${1:n}}{${2:k}}$0",
         "description": "binom (coefficient binomial)"
     },
-    "dbinom": {
-        "prefix": "dbinom",
-        "body": "\\dbinom{${1:n}}{${2:k}}$0",
-        "description": "dbinom (binomial display style)"
-    },
     "overline": {
         "prefix": "overline",
         "body": "\\overline{${1:${TM_SELECTED_TEXT}}}$0",
@@ -62,20 +57,10 @@
         "body": "\\underline{${1:${TM_SELECTED_TEXT}}}$0",
         "description": "underline"
     },
-    "overbrace": {
-        "prefix": "overbrace",
-        "body": "\\overbrace{${1:${TM_SELECTED_TEXT}}}$0",
-        "description": "overbrace"
-    },
     "underbrace": {
         "prefix": "underbrace",
         "body": "\\underbrace{${1:${TM_SELECTED_TEXT}}}$0",
         "description": "underbrace"
-    },
-    "overset": {
-        "prefix": "overset",
-        "body": "\\overset{${1:top}}{${2:${TM_SELECTED_TEXT}}}$0",
-        "description": "overset"
     },
     "underset": {
         "prefix": "underset",
@@ -96,6 +81,16 @@
         "prefix": "lr(",
         "body": "\\left(${1:${TM_SELECTED_TEXT}}\\right)$0",
         "description": "\\left( ... \\right)",
+        "luasnip": {
+            "autotrigger": true,
+            "wordTrig": false,
+            "priority": 2000
+        }
+    },
+    "bl(": {
+        "prefix": "bl(",
+        "body": "\\bigl(${1:${TM_SELECTED_TEXT}}\\bigr)$0",
+        "description": "\\bigl( ... \\bigr)",
         "luasnip": {
             "autotrigger": true,
             "wordTrig": false,
@@ -130,6 +125,11 @@
             "wordTrig": false
         }
     },
+    "llbracket": {
+        "prefix": "llbracket",
+        "body": "\\llbracket ${1:1}, ${2:n} \\rrbracket$0",
+        "description": "intervalle d'entiers ⟦1, n⟧"
+    },
     "sin": {
         "prefix": "sin",
         "body": "\\sin",
@@ -144,21 +144,6 @@
         "prefix": "tan",
         "body": "\\tan",
         "description": "tan"
-    },
-    "cot": {
-        "prefix": "cot",
-        "body": "\\cot",
-        "description": "cot"
-    },
-    "arcsin": {
-        "prefix": "arcsin",
-        "body": "\\arcsin",
-        "description": "arcsin"
-    },
-    "arccos": {
-        "prefix": "arccos",
-        "body": "\\arccos",
-        "description": "arccos"
     },
     "arctan": {
         "prefix": "arctan",
@@ -195,11 +180,6 @@
         "body": "\\ker",
         "description": "ker"
     },
-    "hom": {
-        "prefix": "hom",
-        "body": "\\hom",
-        "description": "hom"
-    },
     "max": {
         "prefix": "max",
         "body": "\\max",
@@ -224,16 +204,6 @@
         "prefix": "lim",
         "body": "\\lim",
         "description": "lim"
-    },
-    "limsup": {
-        "prefix": "limsup",
-        "body": "\\limsup",
-        "description": "limsup"
-    },
-    "liminf": {
-        "prefix": "liminf",
-        "body": "\\liminf",
-        "description": "liminf"
     },
     "limb": {
         "prefix": "limb",

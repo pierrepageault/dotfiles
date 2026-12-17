@@ -56,6 +56,8 @@ end
 local snippets = {
 	renvoi("ref"),
 	renvoi("eqref"),
+	-- box : \framebox{$…$} en mode texte, \boxed{…} en mode maths (voir lua/mathzone.lua)
+	require("mathzone").box(),
 }
 
 return snippets

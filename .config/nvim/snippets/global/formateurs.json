@@ -17,20 +17,12 @@
 	"mathbb": {
 		"prefix": "MBB",
 		"body": "\\mathbb{${1:${TM_SELECTED_TEXT}}}$0",
-		"description": "mathbb",
-		"luasnip": {
-			"autosnippet": true
-		}
+		"description": "mathbb"
 	},
 	"mathcal": {
 		"prefix": "MCA",
 		"body": "\\mathcal{${1:${TM_SELECTED_TEXT}}}$0",
 		"description": "mathcal"
-	},
-	"mathfrak": {
-		"prefix": "MFR",
-		"body": "\\mathfrak{${1:${TM_SELECTED_TEXT}}}$0",
-		"description": "mathfrak"
 	},
 	"emph": {
 		"prefix": "FEM",

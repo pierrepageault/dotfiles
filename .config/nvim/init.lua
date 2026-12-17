@@ -909,6 +909,17 @@ do
 			-- See `:help blink-cmp-config-keymap` for defining your own keymap
 			preset = "enter",
 
+			-- Entrée : valide la complétion si le menu est ouvert ; sinon, dans une
+			-- matrice LaTeX, ajoute « \\ » et une nouvelle ligne de cases (voir
+			-- lua/matrice.lua) ; sinon, retour à la ligne normal.
+			["<CR>"] = {
+				"accept",
+				function()
+					return require("matrice").entree()
+				end,
+				"fallback",
+			},
+
 			-- For more advanced Luasnip keymaps (e.g. selecting choice nodes, expansion) see:
 			--    https://github.com/L3MON4D3/LuaSnip?tab=readme-ov-file#keymaps
 		},
@@ -923,6 +934,16 @@ do
 			-- By default, you may press `<c-space>` to show the documentation.
 			-- Optionally, set `auto_show = true` to show the documentation after a delay.
 			documentation = { auto_show = false, auto_show_delay_ms = 500 },
+			-- Dans une matrice LaTeX, rien n'est présélectionné dans le menu : Entrée
+			-- crée une nouvelle ligne (lua/matrice.lua) au lieu de valider la 1re
+			-- suggestion. Pour en valider une : Bas (ou Ctrl-n), puis Entrée.
+			list = {
+				selection = {
+					preselect = function()
+						return not require("matrice").dans_matrice()
+					end,
+				},
+			},
 		},
 
 		sources = {
