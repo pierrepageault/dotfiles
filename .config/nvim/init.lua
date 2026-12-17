@@ -831,6 +831,9 @@ do
 			local enabled_filetypes = {
 				-- lua = true,
 				-- python = true,
+				-- Markdown : formaté par panache (LSP), réglé par le
+				-- panache.toml du projet (indentation des puces, largeur...)
+				markdown = true,
 			}
 			if enabled_filetypes[vim.bo[bufnr].filetype] then
 				return { timeout_ms = 500 }
