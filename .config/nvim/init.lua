@@ -879,6 +879,8 @@ do
 	-- `~/.config/nvim/package.json`, trouvés via le runtimepath.
 	-- (friendly-snippets volontairement absent : snippets maison uniquement)
 	require("luasnip.loaders.from_vscode").lazy_load()
+	-- Snippets écrits en Lua (ex. espace insécable devant \ref) : ~/.config/nvim/luasnippets/
+	require("luasnip.loaders.from_lua").lazy_load()
 
 	-- [[ Autocomplete Engine ]]
 	vim.pack.add({ { src = "https://github.com/saghen/blink.cmp", version = vim.version.range("1.*") } })
