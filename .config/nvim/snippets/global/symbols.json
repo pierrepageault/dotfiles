@@ -54,14 +54,6 @@
             "autotrigger": true
         }
     },
-    "CC": {
-        "prefix": "CC",
-        "body": "\\mathbb{C}$0",
-        "description": "C (mathbb)",
-        "luasnip": {
-            "autotrigger": true
-        }
-    },
     "KK": {
         "prefix": "KK",
         "body": "\\mathbb{K}$0",

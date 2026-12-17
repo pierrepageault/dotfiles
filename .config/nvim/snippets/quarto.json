@@ -7,7 +7,7 @@
 	"include": {
 		"prefix": "include",
 		"body": "{{< include ${1:path} >}}$0",
-		"descriprion": "include file"
+		"description": "include file"
 	},
 	"lemme": {
 		"prefix": "lem",

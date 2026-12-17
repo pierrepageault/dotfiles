@@ -72,4 +72,33 @@ function M.box()
 	})
 end
 
+--- Snippet automatique qui ne se déclenche qu'en mode maths.
+--- `corps` s'écrit comme dans les fichiers JSON (syntaxe VS Code).
+--- `colle` = true : il se déclenche aussi collé à un mot (« xdf » → « x^{} »),
+--- sinon seulement en début de mot (comme les snippets JSON par défaut).
+local function auto_maths(trig, corps, desc, colle)
+	local ls = require("luasnip")
+	return ls.parser.parse_snippet({
+		trig = trig,
+		desc = desc,
+		wordTrig = not colle,
+		snippetType = "autosnippet",
+		condition = function(line_to_cursor, matched_trigger)
+			local row = vim.api.nvim_win_get_cursor(0)[1] - 1
+			return M.in_math(row, #line_to_cursor - #matched_trigger)
+		end,
+	}, corps)
+end
+
+--- Snippets automatiques réservés au mode maths :
+---   * fd / df : indice et exposant (dans le texte, « pdf » reste « pdf ») ;
+---   * CC : \mathbb{C} (« \input{CCINP… » n'est plus modifié).
+function M.snippets_auto_maths()
+	return {
+		auto_maths("fd", "_{${1:${TM_SELECTED_TEXT}}}$0", "indice _{…}", true),
+		auto_maths("df", "^{${1:${TM_SELECTED_TEXT}}}$0", "exposant ^{…}", true),
+		auto_maths("CC", "\\mathbb{C}$0", "C (mathbb)"),
+	}
+end
+
 return M

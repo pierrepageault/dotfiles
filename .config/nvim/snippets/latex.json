@@ -7,16 +7,9 @@
 			"autotrigger": true
 		}
 	},
-	"Display math": {
-		"prefix": "dm",
-		"body": [
-			"\\\\[",
-			"\t${1:${TM_SELECTED_TEXT}}",
-			"\\\\]$0"
-		],
-		"description": "Display math",
-		"luasnip": {
-			"autotrigger": true
-		}
+	"input": {
+		"prefix": "input",
+		"body": "\\\\input{$1}$0",
+		"description": "\\input{fichier}"
 	}
 }

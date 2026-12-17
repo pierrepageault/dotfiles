@@ -9,24 +9,6 @@
             "priority": 100
         }
     },
-    "subscript": {
-        "prefix": "fd",
-        "body": "_{${1:${TM_SELECTED_TEXT}}}$0",
-        "description": "subscript",
-        "luasnip": {
-            "autotrigger": true,
-            "wordTrig": false
-        }
-    },
-    "superscript": {
-        "prefix": "df",
-        "body": "^{${1:${TM_SELECTED_TEXT}}}$0",
-        "description": "superscript",
-        "luasnip": {
-            "autotrigger": true,
-            "wordTrig": false
-        }
-    },
     "frac": {
         "prefix": "frac",
         "body": "\\frac{${1:${TM_SELECTED_TEXT}}}{$2}$0",

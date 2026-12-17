@@ -6,14 +6,5 @@
 		"luasnip": {
 			"autotrigger": true
 		}
-	},
-	"Display math": {
-		"prefix": "dm",
-		"body": [
-			"\\$\\$",
-			"\t${1:${TM_SELECTED_TEXT}}",
-			"\\$\\$$0"
-		],
-		"description": "Display math"
 	}
 }
