@@ -179,15 +179,6 @@ do
 		end,
 	})
 
-	-- Même surlignage pour le texte collé (p, P)
-	vim.api.nvim_create_autocmd("TextPutPost", {
-		desc = "Highlight when putting (pasting) text",
-		group = vim.api.nvim_create_augroup("highlight-put", { clear = true }),
-		callback = function()
-			vim.hl.hl_op()
-		end,
-	})
-
 	-- Netrw
 	vim.keymap.set("n", "<leader>e", "<cmd>Explore<cr>", { desc = "[E]xplore", silent = true })
 end
